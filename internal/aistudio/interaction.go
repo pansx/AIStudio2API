@@ -1030,7 +1030,7 @@ func (c *Client) generateInteraction(ctx context.Context, request GenerateReques
 	if err != nil {
 		return nil, fmt.Errorf("发送 AI Studio CreateInteractionStream: %w", err)
 	}
-	response, err = validateRPCResponse("CreateInteractionStream", response)
+	response, err = validateRPCResponse(ctx, "CreateInteractionStream", response)
 	if err != nil {
 		return nil, err
 	}
@@ -2504,7 +2504,7 @@ func (c *Client) runInteractionTaskStream(
 			}
 			continue
 		}
-		response, valErr := validateRPCResponse("GetInteractionStream", response)
+		response, valErr := validateRPCResponse(ctx, "GetInteractionStream", response)
 		if valErr != nil {
 			lastErr = valErr
 			if !shouldRetryInteractionStream(ctx, valErr, attempt, time.Since(startedAt), true, &retries) {
@@ -2581,7 +2581,7 @@ func (c *Client) generateInteractionTask(ctx context.Context, request GenerateRe
 	if err != nil {
 		return nil, fmt.Errorf("发送 AI Studio CreateInteraction: %w", err)
 	}
-	response, err = validateRPCResponse("CreateInteraction", response)
+	response, err = validateRPCResponse(ctx, "CreateInteraction", response)
 	if err != nil {
 		return nil, err
 	}
